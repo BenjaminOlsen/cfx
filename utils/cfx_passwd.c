@@ -7,13 +7,27 @@
 #include "cfx_utils_common.h"
 
 #define MAX_OUTLEN 2048
+#define DEFAULT_PW_LEN 9u
+
+static void usage(const char* prog) {
+    fprintf(stderr,
+        "Usage: %s [options]\n"
+        "   Generate a password\n\n"
+        "Options:\n"
+        "   -l, --length    password length (default %u)\n"
+        "   -s, --salt      salt (0x<hex> b64:<base64> | <ascii string>)\n"
+        "   -h, --help      display help\n\n",
+        prog,
+        DEFAULT_PW_LEN
+    );
+}
 
 int cfx_passwd_run(int argc, char** argv) {
 
     char pw[128];
     char info[128];
     int result = 0;
-    size_t outlen = 20;
+    size_t outlen = DEFAULT_PW_LEN;
     uint8_t user_salt[32] = {0xC0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xEE};
 
     uint8_t master_key[32];
@@ -59,6 +73,9 @@ int cfx_passwd_run(int argc, char** argv) {
             }
             printf("\n");
 
+        } else if (strcmp("-h", arg) == 0 || strcmp("--help", arg) == 0) {
+            usage(argv[0]);
+            return 1;
         }
     }
     
@@ -149,3 +166,4 @@ cleanup:
 
     return result;
 }
+
