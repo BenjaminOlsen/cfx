@@ -1,4 +1,5 @@
 #include "cfx_cmd.h"
+
 int main(int argc, char** argv) {
-    return cfx_hash_run(argc, argv);
+    return cfx_siphash_run(argc, argv);
 }

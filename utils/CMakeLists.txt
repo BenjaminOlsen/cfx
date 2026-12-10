@@ -6,7 +6,17 @@ set(UTIL_NAMES
     cfx_factor
     cfx_factorial
     cfx_fread
-    cfx_hash
+    cfx_sha256
+    cfx_sha512
+    cfx_sha3_224
+    cfx_sha3_256
+    cfx_sha3_384
+    cfx_sha3_512
+    cfx_shake128
+    cfx_shake256
+    cfx_blake2b
+    cfx_blake2s
+    cfx_siphash
     cfx_hmac
     cfx_keygen
     cfx_primegen
@@ -44,7 +54,7 @@ endif()
 
 # Library containing all utility logic (without main functions)
 if(CFX_BUILD_UTILS)
-set(UTIL_SOURCES)
+set(UTIL_SOURCES cfx_hash_common.c)
 foreach(util_name IN LISTS UTIL_NAMES)
     list(APPEND UTIL_SOURCES ${util_name}.c)
     message(STATUS "added utility '${util_name}'")

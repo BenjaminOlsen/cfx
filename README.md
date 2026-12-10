@@ -200,6 +200,20 @@ After installation, run tools directly: `cfx_dc`, `cfx_factor 12345`, `cfx_prime
 
 To update after making changes, just re-run the build and install commands.
 
+### Hashing
+
+Select the algorithm by command name. The available commands are `sha256`,
+`sha512`, `sha3-224`, `sha3-256`, `sha3-384`, `sha3-512`, `shake128`,
+`shake256`, `blake2b`, `blake2s`, and `siphash`. Each command also has a
+standalone executable, such as `cfx_sha512` or `cfx_sha3_256`.
+
+```bash
+cfx sha512 -f file.txt
+cfx sha3-256 -s "hello"
+cfx shake256 -n 128 -b64 < file.txt
+cfx blake2b -n 32 -k deadbeef file.txt
+cfx siphash -k 000102030405060708090a0b0c0d0e0f file.txt
+```
 
 ## Cross-Platform / Embedded Targets
 
